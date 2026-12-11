@@ -19,7 +19,7 @@ Last updated: 2026-12-11. Items 3 to 6 are done (marked below). This is a direct
 
 8. **Testing patterns for the house stack.** Jest + Supertest layout (unit vs integration config) is repeated across backends; extract it once it is the same in a third place.
 9. **Frontend and mobile house patterns** (data fetching, forms, RN performance). Today these come from curated skills, not house patterns. Extract only what keeps repeating.
-10. **Skill triggering evaluation.** A small set of prompts per skill to check it fires when it should, to catch bad `description` fields before they cost a session. Started 2026-11-24: six skills have a `tests.md` with prompts and pass criteria, run by hand; nothing runs them automatically and no result is recorded yet.
+10. **Skill triggering evaluation.** A small set of prompts per skill to check it fires when it should, to catch bad `description` fields before they cost a session. Started: seven skills have a `tests.md` (`tdd` since 2026-09-01, six more on 2026-11-24) with prompts and pass criteria, run by hand; nothing runs them automatically and no result is recorded yet.
 
 ## Not planned
 
