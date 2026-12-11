@@ -36,6 +36,10 @@ When working on any project that references this harness:
    - `redesign-existing-projects` — auditing and upgrading the UI of an existing project without changing its stack
    - `screenshot-to-code` — rebuilding a UI from a screenshot, then comparing the render against it
    - `web-design-guidelines` — reviewing front-end code against Vercel Web Interface Guidelines (rules vendored, no network call)
+   - `emil-design-eng` — UI polish and interaction details (press states, popover origin, easing, durations, transitions vs keyframes)
+   - `review-animations` — strict review of animation and motion code (user-invoked: `/review-animations`)
+   - `animate-expo` — animation, gestures and haptics in an Expo / React Native app (Reanimated, Gesture Handler, Expo Router)
+   - `mobile-native` — make a web app or PWA feel native on a phone (sticky hover, 100vh, input zoom, safe areas, theme-color)
    - `playwright-cli` — driving a real browser from the terminal to test a page at phone width (needs `npm i -g @playwright/cli`)
    - `rag-architect` — designing/evaluating a RAG pipeline
    - `sentry-setup-ai-monitoring` — instrumenting LLM call cost/latency/tokens
