@@ -1,6 +1,9 @@
 ﻿# Oficina
 
-Pacote versionado de regras, skills e comandos que assistentes de código com IA leem para se comportar do mesmo jeito em todo projeto: 44 skills, 4 regras sempre ativas, 8 comandos, cerca de 5,7 mil linhas de Markdown.
+[![ci](https://github.com/JoaoEquer/Oficina/actions/workflows/ci.yml/badge.svg)](https://github.com/JoaoEquer/Oficina/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+Pacote versionado de regras, skills e comandos que assistentes de código com IA leem para se comportar do mesmo jeito em todo projeto: 44 skills, 4 regras sempre ativas, 8 comandos, cerca de 10 mil linhas de Markdown.
 
 Não é um agente nem uma biblioteca. É contexto: o que eu explicaria para o agente toda vez que abro um projeto novo (estilo da casa, baseline de segurança, memória entre sessões), escrito uma vez e instalado por plugin ou por script. Funciona com Claude Code e com qualquer ferramenta que leia `AGENTS.md` (Codex, Cursor, OpenCode, Gemini CLI).
 
@@ -18,7 +21,7 @@ $ (Get-ChildItem commands -File).Count
 $ (Get-ChildItem rules -File).Count
 4
 $ git ls-files | measure
-139 arquivos versionados
+207 arquivos versionados
 ```
 
 Comandos: `/oficina:init`, `/oficina:crud`, `/oficina:review`, `/oficina:fechar-sessao`, `/oficina:audit`, `/oficina:gdd`, `/oficina:asset-forge`, `/oficina:asset`.
@@ -38,7 +41,7 @@ Depois, dentro de qualquer projeto:
 /oficina:init
 ```
 
-Resultado esperado: o agente investiga o repositório (stack, estrutura, documento do modelo de dados), gera um `AGENTS.md` com as regras embutidas, mais `CLAUDE.md` e `GEMINI.md` apontando para ele, e lista como PENDENTE o que precisa de confirmação humana. Não verifiquei o plugin em uma instalação limpa para este README; o comportamento acima é o que `commands/init.md` descreve.
+Resultado esperado: o agente investiga o repositório (stack, estrutura, documento do modelo de dados), gera um `AGENTS.md` com as regras embutidas, mais `CLAUDE.md` e `GEMINI.md` apontando para ele, e lista como PENDENTE o que precisa de confirmação humana. O instalador por script é testado no CI (Ubuntu e Windows); a instalação pelo plugin ainda não foi testada do zero, e o comportamento acima é o que `commands/init.md` descreve.
 
 Para Gemini CLI, Cursor e Codex:
 
@@ -54,7 +57,7 @@ Isso copia skills e comandos para `~/.claude` e instala os comandos em TOML em `
 
 ```
                   +-------------------+
-                  |  repositorio      |   fonte unica
+                  |  repositório      |   fonte única
                   |  skills/ rules/   |
                   |  commands/ gemini/|
                   +---------+---------+
@@ -89,7 +92,7 @@ Trade-offs e limites:
 
 - O conteúdo é opinativo e cobre uma stack (TypeScript, Express, Prisma, MySQL/PostgreSQL, Docker, GitHub Actions, ClickUp). Em outra stack, provavelmente não serve; o método de `HOW-TO-GROW.md` serve para montar o seu.
 - A instalação por script copia arquivos; não há versionamento por projeto. Para atualizar: `/plugin marketplace update oficina` ou rodar o sync de novo.
-- Não há testes automatizados do conteúdo. A validação é uso real e revisão.
+- O CI confere a consistência do pacote (frontmatter, contagem de skills, links, deny-list) e testa o instalador, mas não o comportamento das skills: sete delas têm um `tests.md` com prompts e critério de acerto, rodado à mão.
 
 ## Para quem é
 
@@ -100,7 +103,7 @@ Para quem não é: quem quer um catálogo amplo de skills para muitas linguagens
 
 ## Desenvolvimento
 
-Não há build, teste ou lint. O trabalho é editar Markdown e conferir se o resultado carrega no agente.
+Não há build. O trabalho é editar Markdown e conferir se o resultado carrega no agente. Antes do commit, `node scripts/check.mjs` (o mesmo do CI e do hook de pre-commit) e, se mexer no instalador, `node scripts/smoke-install.mjs`.
 
 ```
 skills/            # superfície principal; uma pasta por skill, com SKILL.md
@@ -108,7 +111,8 @@ rules/             # regras sempre ativas (embutidas pelo /oficina:init)
 commands/          # slash commands do Claude Code
 gemini/            # os mesmos comandos em TOML para o Gemini CLI
 .claude-plugin/    # manifestos de plugin e marketplace
-scripts/           # sync.ps1 / sync.sh e git-hooks (pre-commit, post-commit)
+scripts/           # check.mjs, smoke-install.mjs, sync.ps1 / sync.sh e git-hooks
+.github/workflows/ # CI: check.mjs e smoke do instalador em Ubuntu e Windows
 examples/          # CLAUDE.md e settings.json de exemplo para um projeto
 docs/              # HOW-TO-GROW.md: como o repositório cresce
 AGENTS.md          # ponto de entrada para ferramentas que não são Claude
@@ -119,16 +123,16 @@ Hooks de git (instalados pelo `install.ps1`/`install.sh`):
 - `pre-commit` bloqueia o commit se algo em `.oficina/` estiver staged (o repositório é público e essa pasta é memória local de sessão) ou se `scripts/check.mjs` falhar. É ele que lê a deny-list local `.oficina/forbidden-terms.txt`; no CI ela só vale com o secret `FORBIDDEN_TERMS` configurado.
 - `post-commit` roda `scripts/sync.ps1` (ou `sync.sh`), então skill ou comando editado já vale em `~/.claude` e `~/.gemini` sem reinstalar.
 
-Convenções (de `rules/git-workflow.md`; o log do repo as segue): um branch por entrega (`feat/`, `fix/`, `chore/`), Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`), PRs pequenos. O histórico tem merges de branches `feat/*` em um branch de integração.
+Convenções (de `rules/git-workflow.md`; o log do repo as segue): um branch por entrega (`feat/`, `fix/`, `chore/`), Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`), PRs pequenos. Toda mudança entra em `main` por PR, com CI verde.
 
 ## Status
 
 Em uso ativo; manifesto do plugin na versão 1.5.0. Problemas conhecidos:
 
 - As skills de jogo são experimentais.
-- O `AGENTS.md` lista as skills à mão e pode ficar atrás da pasta `skills/`; confira ao adicionar uma nova.
+- A instalação pelo plugin não tem teste automatizado; só o instalador por script tem.
 
-Não há roadmap registrado no repositório.
+Próximos passos em [ROADMAP.md](ROADMAP.md).
 
 ## Créditos e licença
 
