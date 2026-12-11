@@ -41,7 +41,7 @@ function collectDeps(dir) {
 collectDeps(root);
 const isReactNative = Boolean(deps['react-native'] || deps.expo);
 
-/** @typedef {{ id: string, kind: 'tell' | 'drift' | 'a11y', note: string, re: RegExp, markupOnly?: boolean, skipTokenFiles?: boolean, skipRN?: boolean }} Rule */
+/** @typedef {{ id: string, kind: 'tell' | 'drift' | 'polish' | 'a11y', note: string, re: RegExp, markupOnly?: boolean, skipTokenFiles?: boolean, skipRN?: boolean }} Rule */
 /** @type {Rule[]} */
 const RULES = [
   // Generated-UI tells. A single hit is a lead, not a verdict — see references/slop-catalog.md.
@@ -79,7 +79,21 @@ const RULES = [
   { id: 'inline-style', kind: 'drift', note: 'Inline style object in markup (web)',
     re: /style=\{\{/, markupOnly: true, skipRN: true },
 
+  // Polish: motion and rendering details that make a UI feel cheap (emil-design-eng, make-interfaces-feel-better).
+  { id: 'transition-all', kind: 'polish', note: 'transition: all animates unintended properties; name them (transform, opacity)',
+    re: /transition(-property)?:\s*all\b|\btransition-all\b|transitionProperty:\s*['"]all['"]/ },
+  { id: 'will-change-all', kind: 'polish', note: 'will-change: all; limit to transform/opacity/filter, and only on first-frame stutter',
+    re: /will-change:\s*all\b|willChange:\s*['"]all['"]|\bwill-change-\[all\]/ },
+  { id: 'scale-from-zero', kind: 'polish', note: 'Animating from scale(0); start at 0.9-0.97 with opacity 0',
+    re: /scale\(\s*0\s*\)|\bscale-0\b|\bscale:\s*0(?![.\d])/ },
+  { id: 'ease-in-ui', kind: 'polish', note: 'ease-in on UI motion feels sluggish; use ease-out or a strong custom curve',
+    re: /(?<![\w-])ease-in(?![\w-])|Easing\.in\(/ },
+  { id: 'layout-transition', kind: 'polish', note: 'Animating layout properties (width/height/top/left/margin/padding); prefer transform/opacity',
+    re: /transition(-property)?:[^;]*\b(width|height|top|left|margin|padding)\b|\btransition-\[(width|height|top|left|margin|padding)|transitionProperty:\s*['"](width|height|top|left|margin|padding)/ },
+
   // a11y that grep can actually see. Rendered checks (contrast, targets) need the browser pass.
+  { id: 'zoom-disabled', kind: 'a11y', note: 'Pinch-zoom disabled (user-scalable=no / maximum-scale=1); fix the 16px input size instead',
+    re: /user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0)?\b/ },
   { id: 'img-no-alt', kind: 'a11y', note: '<img> without alt',
     re: /<img(?![^>]*\balt=)[^>]*\/?>/ },
   { id: 'clickable-div', kind: 'a11y', note: 'onClick on a non-interactive element',
@@ -170,7 +184,7 @@ if (asJson) {
   console.log(JSON.stringify(result, null, 2));
 } else {
   console.log(`design-audit scan: ${result.filesScanned} files in ${result.root} (RN: ${isReactNative}, tailwind: ${result.stack.tailwind})\n`);
-  for (const kind of ['tell', 'drift', 'a11y']) {
+  for (const kind of ['tell', 'drift', 'polish', 'a11y']) {
     const group = result.findings.filter((f) => f.kind === kind);
     console.log(`## ${kind} (${group.length} rules hit)`);
     for (const f of group) {

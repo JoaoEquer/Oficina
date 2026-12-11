@@ -5,7 +5,7 @@ description: Read-only audit of a UI for the "made by AI" look and for design-sy
 
 # Design audit
 
-> Provenance: own skill (2026-10-19). Rule catalog adapted from Impeccable's detector (pbakaus/impeccable, Apache-2.0, `antipatterns.json`); confidence model borrowed from getsentry/skills `security-review` (Apache-2.0). Why: `redesign-existing-projects` is a taste checklist with no detection step, and its "Upgrade Techniques" recommend several patterns that are themselves generated-UI tells (Geist, glassmorphism, spotlight borders, grain overlays). This skill wins when the two disagree.
+> Provenance: own skill (2026-10-19). Rule catalog adapted from Impeccable's detector (pbakaus/impeccable, Apache-2.0, `antipatterns.json`); confidence model borrowed from getsentry/skills `security-review` (Apache-2.0). Why: `redesign-existing-projects` is a taste checklist with no detection step, and its "Upgrade Techniques" recommend several patterns that are themselves generated-UI tells (Geist, glassmorphism, spotlight borders, grain overlays). This skill wins when the two disagree. Polish rules and `zoom-disabled` (2026-12-11) come from `emil-design-eng`, `mobile-native` and jakubkrehel/make-interfaces-feel-better (MIT); rule ideas only, no text copied.
 
 Report only. Never edit files in this skill.
 
@@ -25,7 +25,7 @@ A single purple gradient is not "AI slop". **The tell is the default taken witho
 node <oficina>/skills/design-audit/scripts/scan.mjs <project-path> --max 8
 node <oficina>/skills/design-audit/scripts/scan.mjs <project-path> --json   # for diffing two runs
 ```
-Read-only, no network, no deps. Output groups: `tell`, `drift`, `a11y`, plus aggregates (distinct colors/radii/font sizes). Treat every hit as a **lead**: open the file:line and confirm before it becomes a finding. Monorepo: run per app.
+Read-only, no network, no deps. Output groups: `tell`, `drift`, `polish` (motion and rendering craft), `a11y`, plus aggregates (distinct colors/radii/font sizes). Treat every hit as a **lead**: open the file:line and confirm before it becomes a finding. Monorepo: run per app.
 
 Common refutations: `outline-removed` on a programmatic focus target (`tabindex="-1"` on `main`/`dialog`) or with a `:focus-within`/`:focus-visible` replacement on the parent; `hardcoded-color` for brand/category colors used once on purpose; z-index on a skip link.
 
@@ -52,7 +52,7 @@ Severity: **P1** breaks use or a11y (contrast, focus, targets, hidden content). 
 ```markdown
 ## Design audit: <project> (<date>)
 Stack: ... | Design system source: DESIGN.md / tokens at <path> / none
-Scan: N files, X tells, Y drift, Z a11y leads -> K confirmed | Rendered check: done at 375/768/1440 / skipped (why)
+Scan: N files, X tells, Y drift, P polish, Z a11y leads -> K confirmed | Rendered check: done at 375/768/1440 / skipped (why)
 
 ### Verdict
 One paragraph, factual: how generated it reads and why, what the system state is. No praise words.

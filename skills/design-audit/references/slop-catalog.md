@@ -51,7 +51,11 @@ A hit is a lead. It becomes a finding only when it is repeated or sits on a prim
 | *blinking-cursor* | Fake typing cursor in a hero | read | Remove |
 | *marquee* | Auto-scrolling logo/testimonial strip | read | Static grid, or user-controlled scroll |
 | *content-hidden-at-rest* | Reveal-on-scroll content still invisible after load | render | Content visible by default; animate only as enhancement |
-| layout-transition | Animating width/height/top/left | read | `transform` and `opacity` |
+| layout-transition | Animating width/height/top/left/margin/padding | scan | `transform` and `opacity`; a measured accordion or an absolute, childless pill is the exception |
+| transition-all | `transition: all` / `transition-all` | scan | Name the properties (`transform`, `opacity`) |
+| will-change-all | `will-change: all` | scan | Only `transform`/`opacity`/`filter`, and only after seeing first-frame stutter |
+| scale-from-zero | Entrance from `scale(0)` | scan | Start at `scale(0.9-0.97)` with `opacity: 0` |
+| ease-in-ui | `ease-in` / `Easing.in` on UI enter, exit or press | scan | `ease-out` or a strong custom curve; see `emil-design-eng` |
 
 ## Copy (EN and PT-BR)
 | Id | Pattern | Detect | Fix direction |

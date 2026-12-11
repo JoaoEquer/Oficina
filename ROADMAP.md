@@ -13,7 +13,7 @@ Last updated: 2026-12-11. Items 3 to 6 are done (marked below). This is a direct
 
 5. **Done: CI for the pack itself.** `.github/workflows/ci.yml` runs `scripts/check.mjs`: frontmatter name matches folder, description present and under 1024 chars, every skill listed in `AGENTS.md`, README skill count matches `skills/`, relative links resolve.
 6. **Done: installer smoke tests.** `scripts/smoke-install.mjs` runs the installer for the current OS in a temp HOME (stub `rtk`, no network) and asserts skills, commands and Gemini files land. CI runs it on Ubuntu and Windows. `install.ps1` verified locally; `install.sh` is only exercised in CI.
-7. **Skills radar pass.** Re-read the research log of external skills, adopt only what closes a confirmed gap, dated and justified. Skills nobody triggered in 2–3 months get a rewritten `description` or are removed (the quarterly 30-minute review).
+7. **Skills radar pass.** Re-read the research log of external skills, adopt only what closes a confirmed gap, dated and justified. Skills nobody triggered in 2–3 months get a rewritten `description` or are removed (the quarterly 30-minute review). Pending from 2026-12-11: `design-audit`'s catalog was adapted from Impeccable's `antipatterns.json`, which upstream has since replaced with a Rust detector (62 checks); diff its rule list against `references/slop-catalog.md` and port what is missing.
 
 ## Later: only if the rule is met
 
