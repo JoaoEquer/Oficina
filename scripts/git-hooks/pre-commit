@@ -12,3 +12,17 @@ if [ -n "$staged_oficina" ]; then
   echo "Unstage with: git restore --staged <file>" >&2
   exit 1
 fi
+
+# The same check CI runs (frontmatter, description length, README count, links, private
+# deny-list). CI only sees the deny-list when the FORBIDDEN_TERMS secret is set, so this is
+# the guard that actually reads .oficina/forbidden-terms.txt. On 2026-11-24 a private term
+# reached the public main because this hook did not run it.
+if command -v node >/dev/null 2>&1; then
+  if ! check_out="$(node scripts/check.mjs 2>&1)"; then
+    printf '%s\n' "$check_out" >&2
+    echo "BLOCKED: scripts/check.mjs failed. Fix the problems above, then commit again." >&2
+    exit 1
+  fi
+else
+  echo "[warn] node not found: scripts/check.mjs skipped (deny-list not checked)" >&2
+fi

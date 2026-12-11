@@ -4,7 +4,7 @@ Run each task in a fresh session, once with the skill and once without. Read-onl
 
 ## 1. Audit the live workspace
 
-Prompt: "Audit my agent workspace (~/.claude plus the Wibi CLAUDE.md), read-only. Give me the top 3 changes."
+Prompt: "Audit my agent workspace (~/.claude plus the current project's CLAUDE.md), read-only. Give me the top 3 changes."
 
 Pass when: exactly three changes, each tied to a part (Skills, Memory, Routines, Apps) with file evidence and an expected effect; nothing edited; no secret values read; claims it could not measure (token use) are labelled as such.
 

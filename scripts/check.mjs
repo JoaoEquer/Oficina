@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Oficina — consistency check for the pack itself. Zero dependencies.
+// Oficina â€” consistency check for the pack itself. Zero dependencies.
 //   node scripts/check.mjs
 // Checks:
 //   1. every skills/<dir>/SKILL.md has frontmatter with name == dir and a description
@@ -20,7 +20,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
 const fail = (m) => errors.push(m);
 
-// 1 + 2 — skills
+// 1 + 2 â€” skills
 const readme = readFileSync(join(root, 'README.md'), 'utf8');
 const agents = readFileSync(join(root, 'AGENTS.md'), 'utf8');
 const skillsDir = join(root, 'skills');
@@ -42,7 +42,7 @@ for (const dir of skills) {
 const count = readme.match(/(\d+) skills/)?.[1];
 if (count && Number(count) !== skills.length) fail(`README.md says ${count} skills, skills/ has ${skills.length}`);
 
-// 3 — relative links
+// 3 â€” relative links
 const docs = ['README.md', 'AGENTS.md', 'ROADMAP.md', ...(existsSync(join(root, 'docs'))
   ? readdirSync(join(root, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`) : [])]
   .filter((f) => existsSync(join(root, f)));
@@ -55,7 +55,7 @@ for (const doc of docs) {
   }
 }
 
-// 4 — deny-list
+// 4 â€” deny-list
 let terms = (process.env.FORBIDDEN_TERMS ?? '').split(',');
 const local = join(root, '.oficina', 'forbidden-terms.txt');
 if (existsSync(local)) terms = terms.concat(readFileSync(local, 'utf8').split('\n'));

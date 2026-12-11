@@ -37,7 +37,7 @@ if [ -d "$repo/.git/hooks" ]; then
   chmod +x "$repo/.git/hooks/post-commit"
   cp "$repo/scripts/git-hooks/pre-commit" "$repo/.git/hooks/pre-commit"
   chmod +x "$repo/.git/hooks/pre-commit"
-  echo "[ok] git hooks installed: commits to this repo now auto-sync ~/.claude and ~/.gemini, and are blocked if they stage .oficina/"
+  echo "[ok] git hooks installed: commits to this repo now auto-sync ~/.claude and ~/.gemini, and are blocked if they stage .oficina/ or fail scripts/check.mjs"
 else
   echo "[warn] $repo is not a git checkout - skipping git hooks"
 fi

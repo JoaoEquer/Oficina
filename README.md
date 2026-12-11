@@ -116,7 +116,7 @@ AGENTS.md          # ponto de entrada para ferramentas que não são Claude
 
 Hooks de git (instalados pelo `install.ps1`/`install.sh`):
 
-- `pre-commit` bloqueia o commit se algo em `.oficina/` estiver staged. O repositório é público e essa pasta é memória local de sessão.
+- `pre-commit` bloqueia o commit se algo em `.oficina/` estiver staged (o repositório é público e essa pasta é memória local de sessão) ou se `scripts/check.mjs` falhar. É ele que lê a deny-list local `.oficina/forbidden-terms.txt`; no CI ela só vale com o secret `FORBIDDEN_TERMS` configurado.
 - `post-commit` roda `scripts/sync.ps1` (ou `sync.sh`), então skill ou comando editado já vale em `~/.claude` e `~/.gemini` sem reinstalar.
 
 Convenções (de `rules/git-workflow.md`; o log do repo as segue): um branch por entrega (`feat/`, `fix/`, `chore/`), Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`), PRs pequenos. O histórico tem merges de branches `feat/*` em um branch de integração.

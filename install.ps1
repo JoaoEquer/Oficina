@@ -55,7 +55,7 @@ $gitHooks = Join-Path $repo ".git\hooks"
 if (Test-Path $gitHooks) {
     Copy-Item -Force (Join-Path $repo "scripts\git-hooks\post-commit") (Join-Path $gitHooks "post-commit")
     Copy-Item -Force (Join-Path $repo "scripts\git-hooks\pre-commit") (Join-Path $gitHooks "pre-commit")
-    Write-Host "[ok] git hooks installed: commits to this repo now auto-sync ~/.claude and ~/.gemini, and are blocked if they stage .oficina/"
+    Write-Host "[ok] git hooks installed: commits to this repo now auto-sync ~/.claude and ~/.gemini, and are blocked if they stage .oficina/ or fail scripts/check.mjs"
 } else {
     Write-Host "[warn] $repo is not a git checkout - skipping git hooks"
 }

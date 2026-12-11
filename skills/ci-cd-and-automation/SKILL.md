@@ -25,7 +25,7 @@ description: Automates CI/CD pipeline setup. Use when setting up or modifying bu
 
 Automate quality gates so that no change reaches production without passing tests, lint, type checking, and build. Cheapest check first (lint, types) and expensive ones later (integration, E2E).
 
-House adaptation (Oficina, wins over the examples below): the examples use npm; on a project with `yarn.lock` use `yarn install --frozen-lockfile` / `yarn <script>` and `cache: 'yarn'`, never npm. Read the project's `package.json` scripts before writing a step. On Wibi repos the pipeline gates PRs into `develop`, and `master` only receives release merges.
+House adaptation (Oficina, wins over the examples below): the examples use npm; on a project with `yarn.lock` use `yarn install --frozen-lockfile` / `yarn <script>` and `cache: 'yarn'`, never npm. Read the project's `package.json` scripts before writing a step. On repos that follow Git Flow the pipeline gates PRs into `develop`, and `master` only receives release merges.
 
 ## When to Use
 
@@ -231,7 +231,7 @@ Deployment strategies (preview deploys, feature flags, staged rollouts, rollback
 After setting up or modifying CI:
 
 - [ ] All quality gates are present (lint, types, tests, build, audit)
-- [ ] Pipeline runs on every PR and push to the integration branch (`develop` on Wibi repos, `main` elsewhere)
+- [ ] Pipeline runs on every PR and push to the integration branch (`develop` on Git Flow repos, `main` elsewhere)
 - [ ] Failures block merge (branch protection configured)
 - [ ] CI results feed back into the development loop
 - [ ] Secrets are stored in the secrets manager, not in code
