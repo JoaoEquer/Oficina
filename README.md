@@ -3,7 +3,7 @@
 [![ci](https://github.com/JoaoEquer/Oficina/actions/workflows/ci.yml/badge.svg)](https://github.com/JoaoEquer/Oficina/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Pacote versionado de regras, skills e comandos que assistentes de código com IA leem para se comportar do mesmo jeito em todo projeto: 44 skills, 4 regras sempre ativas, 8 comandos, cerca de 10 mil linhas de Markdown.
+Pacote versionado de regras, skills e comandos que assistentes de código com IA leem para se comportar do mesmo jeito em todo projeto: 48 skills, 4 regras sempre ativas, 8 comandos, cerca de 12 mil linhas de Markdown.
 
 Não é um agente nem uma biblioteca. É contexto: o que eu explicaria para o agente toda vez que abro um projeto novo (estilo da casa, baseline de segurança, memória entre sessões), escrito uma vez e instalado por plugin ou por script. Funciona com Claude Code e com qualquer ferramenta que leia `AGENTS.md` (Codex, Cursor, OpenCode, Gemini CLI).
 
@@ -15,13 +15,13 @@ Contagem feita no clone, sem nada instalado:
 
 ```
 $ (Get-ChildItem skills -Directory).Count
-44
+48
 $ (Get-ChildItem commands -File).Count
 8
 $ (Get-ChildItem rules -File).Count
 4
 $ git ls-files | measure
-207 arquivos versionados
+218 arquivos versionados
 ```
 
 Comandos: `/oficina:init`, `/oficina:crud`, `/oficina:review`, `/oficina:fechar-sessao`, `/oficina:audit`, `/oficina:gdd`, `/oficina:asset-forge`, `/oficina:asset`.
