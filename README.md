@@ -91,7 +91,7 @@ Decisões de design e o porquê:
 Trade-offs e limites:
 
 - O conteúdo é opinativo e cobre uma stack (TypeScript, Express, Prisma, MySQL/PostgreSQL, Docker, GitHub Actions, ClickUp). Em outra stack, provavelmente não serve; o método de `HOW-TO-GROW.md` serve para montar o seu.
-- A instalação por script copia arquivos; não há versionamento por projeto. Para atualizar: `/plugin marketplace update oficina` ou rodar o sync de novo.
+- A instalação por script copia arquivos; não há versionamento por projeto. O manifesto do plugin não fixa `version`: cada commit no `main` conta como versão nova. Para atualizar: ligar o auto-update do marketplace em `/plugin` > Marketplaces, `claude plugin update oficina@oficina`, ou rodar o sync de novo.
 - O CI confere a consistência do pacote (frontmatter, contagem de skills, links, deny-list) e testa o instalador, mas não o comportamento das skills: sete delas têm um `tests.md` com prompts e critério de acerto, rodado à mão.
 
 ## Para quem é
@@ -127,7 +127,7 @@ Convenções (de `rules/git-workflow.md`; o log do repo as segue): um branch por
 
 ## Status
 
-Em uso ativo; manifesto do plugin na versão 1.5.0. Problemas conhecidos:
+Em uso ativo. Problemas conhecidos:
 
 - As skills de jogo são experimentais.
 - A instalação pelo plugin não tem teste automatizado; só o instalador por script tem.
