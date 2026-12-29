@@ -128,7 +128,7 @@ Convenções (de `rules/git-workflow.md`; o log do repo as segue): um branch por
 
 ## Mais de uma máquina
 
-`scripts/atualizar-maquina.cmd` deixa a máquina igual ao GitHub sem perder trabalho. No Windows, copie o arquivo para a pasta dos projetos e dê dois cliques; em outros sistemas, `bash atualizar-maquina.cmd`. Ele envia o que só existe ali, avança o que está atrás e avisa o que precisa de decisão. Não apaga, não força envio, não faz commit de código e não mexe em repositório de outro dono. Com `--so-conferir`, só mostra.
+`scripts/atualizar-maquina.cmd` deixa a máquina igual ao GitHub sem perder trabalho. No Windows, dê dois cliques nele, aqui em `scripts/` ou numa cópia dentro da pasta dos projetos; em outros sistemas, `bash scripts/atualizar-maquina.cmd`. Ele envia o que só existe ali, avança o que está atrás e avisa o que precisa de decisão. Não apaga, não força envio, não faz commit de código e não mexe em repositório de outro dono. Com `--so-conferir`, só mostra.
 
 ## Status
 

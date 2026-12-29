@@ -17,7 +17,8 @@ CMD
 #   1. envia ao GitHub os commits que só existem aqui. A branch principal nunca é enviada:
 #      o que estiver parado nela vai para maquina/<nome-da-maquina>/<branch>;
 #   2. avança as branches que só estão atrás (fast-forward);
-#   3. num vault do Obsidian, também faz o commit das notas e junta os dois lados.
+#   3. num vault do Obsidian, também faz o commit das notas e junta os dois lados;
+#   4. se a branch aberta já foi enviada e já entrou na principal, volta para a principal.
 # O que nunca faz: apagar, forçar envio, fazer commit de código ou mexer em repositório de
 # outro dono (OFICINA_DONO, por padrão JoaoEquer). Arquivo de código sem commit só aparece no aviso.
 set -u
@@ -25,7 +26,10 @@ dono="${OFICINA_DONO:-JoaoEquer}"
 conferir=0
 pasta=""
 for a in "$@"; do case "$a" in --so-conferir) conferir=1 ;; *) pasta="$a" ;; esac; done
-[ -n "$pasta" ] || pasta="$(dirname "$0")"
+if [ -z "$pasta" ]; then # sem pasta: a do arquivo, ou a que guarda a Oficina se ele estiver em Oficina/scripts
+  pasta="$(cd "$(dirname "$0")" && pwd)"
+  [ -f "$pasta/../.claude-plugin/plugin.json" ] && pasta="$pasta/../.."
+fi
 cd "$pasta" || exit 1
 maquina="$(printf '%s' "${COMPUTERNAME:-$(hostname)}" | tr '[:upper:] ' '[:lower:]-' | tr -cd 'a-z0-9-')"
 export GIT_TERMINAL_PROMPT=0
@@ -90,6 +94,10 @@ repo() {
     elif git push -q origin "$b" 2>/dev/null; then fez "$b enviada ($frente commits)"
     else falta "não consegui enviar $b"; fi
   done
+  if [ "$conferir" = 0 ] && [ "$sujos" = 0 ] && [ -n "$atual" ] && [ "$atual" != "$principal" ] &&
+     git show-ref -q --verify "refs/remotes/origin/$atual" && git merge-base --is-ancestor "$atual" "origin/$principal"; then
+    git switch -q "$principal" 2>/dev/null && fez "$atual já entrou na $principal; voltei para a $principal"
+  fi
 }
 
 echo "Máquina: $maquina   Pasta: $(pwd)"
