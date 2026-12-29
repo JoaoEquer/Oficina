@@ -12,7 +12,7 @@ Read the diff, then check it against each item below. Don't restate the rule gen
 - [ ] Every new repository method filters by `workspaceId`
 - [ ] Every new route has a permission guard/decorator, unless explicitly public
 - [ ] No secret, token or credential committed; `.env.example` updated if new env vars were introduced
-- [ ] Input validated via DTOs (`class-validator`); no raw `req.body` access
+- [ ] Input validated with `zod` before any business logic; no raw request body past that point
 - [ ] Dates handled in UTC
 
 **Quality (engineering-philosophy):**
