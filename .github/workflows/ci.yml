@@ -31,3 +31,12 @@ jobs:
           node-version: 22
       - name: Installer smoke test
         run: node scripts/smoke-install.mjs
+      - name: Machine update script (scenarios)
+        shell: bash
+        run: bash scripts/test-atualizar-maquina.sh
+      - name: Machine update script (double-click path on Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        env:
+          OFICINA_SEM_PAUSA: '1'
+        run: scripts\atualizar-maquina.cmd --so-conferir ..
