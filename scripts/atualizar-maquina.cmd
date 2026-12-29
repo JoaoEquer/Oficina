@@ -41,6 +41,20 @@ fez() { diz "$1"; feito=$((feito + 1)); }
 falta() { diz "ATENÇÃO: $1"; pendente=$((pendente + 1)); }
 conta() { git rev-list --count "$1" 2>/dev/null || echo 0; }
 
+junta_notas() { # junta_notas <ref>: traz o outro lado; em log.md e index.md ficam as linhas dos dois
+  local base f nossas novas juntas
+  base="$(git merge-base HEAD "$1")" || return 1
+  git -c core.attributesFile="$uniao" merge -q --no-commit --no-ff "$1" >/dev/null 2>&1 || return 1
+  for f in log.md index.md; do # trava: o resultado não pode ter mais linhas do que as daqui mais as que chegaram
+    [ -f "$f" ] || continue
+    nossas="$(git show "HEAD:$f" 2>/dev/null | wc -l)"
+    novas="$(git diff --numstat "$base" "$1" -- "$f" | cut -f1)"
+    juntas="$(git show ":$f" 2>/dev/null | wc -l)"
+    [ "$juntas" -le "$((nossas + ${novas:-0} + 1))" ] || return 1
+  done
+  git commit -q --no-edit
+}
+
 guarda() { # guarda <branch>: envia para uma branch própria desta máquina
   local alvo="maquina/$maquina/$1"
   git push -q origin "$1:refs/heads/$alvo" 2>/dev/null && { fez "$2 em $alvo"; return 0; }
@@ -62,7 +76,8 @@ repo() {
   sujos="$(git status --porcelain | wc -l | tr -d ' ')"
   if [ "$sujos" -gt 0 ]; then
     if [ "$vault" = 1 ] && [ "$conferir" = 0 ] && [ -n "$atual" ]; then
-      if git add -A && git commit -q -m "vault: notas salvas em $maquina"; then fez "commit de $sujos arquivos de nota"; sujos=0; else falta "o commit das notas falhou"; fi
+      # autocrlf=input: nota salva com quebra de linha do Windows entra como as outras, senão o arquivo todo "muda"
+      if git -c core.autocrlf=input -c core.safecrlf=false add -A && git commit -q -m "vault: notas salvas em $maquina"; then fez "commit de $sujos arquivos de nota"; sujos=0; else falta "o commit das notas falhou"; fi
     else falta "$sujos arquivos sem commit em ${atual:-HEAD solto}, não mexi"; fi
   fi
   if [ "$conferir" = 0 ] && [ -f scripts/check.mjs ] && command -v node >/dev/null 2>&1 && ! node scripts/check.mjs >/dev/null 2>&1; then
@@ -85,7 +100,7 @@ repo() {
       elif git merge -q --ff-only "origin/$b" >/dev/null 2>&1; then fez "$b avançou $atras commits"
       else falta "$b está $atras commits atrás e tem arquivo sem commit no caminho"; fi
     elif [ "$vault" = 1 ] && [ "$b" = "$atual" ]; then
-      if [ "$atras" -gt 0 ] && ! git -c core.attributesFile="$uniao" merge -q --no-edit "origin/$b" >/dev/null 2>&1; then
+      if [ "$atras" -gt 0 ] && ! junta_notas "origin/$b"; then
         git merge --abort 2>/dev/null; guarda "$b" "conflito nas notas, guardei os $frente commits"; pendente=$((pendente + 1)); continue
       fi
       git push -q origin "$b" 2>/dev/null && fez "notas juntas e enviadas" || falta "notas juntas, mas o envio falhou"

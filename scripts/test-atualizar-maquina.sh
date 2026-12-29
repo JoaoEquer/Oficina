@@ -22,10 +22,12 @@ muda() { ( cd "$tmp/$1"; echo "$2" >> "$3"; git add -A; git commit -q -m "$2"; [
 no_gh() { git --git-dir="$tmp/gh/$1.git" "${@:2}"; }
 
 for r in atras divergiu ramo sujo juntada recente; do novo "JoaoEquer/$r"; done
-novo JoaoEquer/vault v; novo Empresa/producao
+novo JoaoEquer/vault v; novo JoaoEquer/vaultwin v; novo Empresa/producao
 muda outra/atras n1 n push
 muda outra/divergiu n1 n push; muda pc/divergiu p1 p
 git -C "$tmp/pc/ramo" checkout -q -b feat/x; muda pc/ramo f1 f
+# nota salva com quebra de linha do Windows: não pode duplicar o arquivo
+muda outra/vaultwin nota-outra log.md push; printf 'inicio\r\nnota-pc\r\n' > "$tmp/pc/vaultwin/log.md"
 muda outra/vault nota-outra log.md push; echo nota-pc >> "$tmp/pc/vault/log.md"
 echo mexido >> "$tmp/pc/sujo/base"
 git -C "$tmp/pc/juntada" checkout -q -b feat/pronta; muda pc/juntada f1 f; git -C "$tmp/pc/juntada" push -q -u origin feat/pronta
@@ -46,6 +48,7 @@ ok "volta para a principal quando a branch já entrou" '[ "$(git -C "$tmp/pc/jun
 ok "não tira ninguém de branch recém-criada" '[ "$(git -C "$tmp/pc/recente" branch --show-current)" = feat/comecando ]'
 ok "envia branch nova"                  'no_gh JoaoEquer/ramo rev-parse -q --verify feat/x >/dev/null'
 ok "junta as notas dos dois lados"      'no_gh JoaoEquer/vault show main:log.md | grep -q nota-pc && no_gh JoaoEquer/vault show main:log.md | grep -q nota-outra'
+ok "nota com quebra de linha do Windows não duplica o diário" '[ "$(no_gh JoaoEquer/vaultwin show main:log.md | tr -d "\r" | sort | tr "\n" " ")" = "inicio nota-outra nota-pc " ]'
 ok "não faz commit de código"           '[ -n "$(git -C "$tmp/pc/sujo" status --porcelain)" ]'
 ok "não mexe em repositório de outro dono" '! no_gh Empresa/producao cat-file -e main:p 2>/dev/null && [ "$(no_gh Empresa/producao branch | wc -l)" -eq 1 ]'
 [ "$erro" -eq 0 ] || { echo "$saida"; exit 1; }
