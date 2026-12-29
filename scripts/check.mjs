@@ -2,7 +2,7 @@
 // Oficina — consistency check for the pack itself. Zero dependencies.
 //   node scripts/check.mjs
 // Checks:
-//   1. every skills/<dir>/SKILL.md has frontmatter with name == dir and a description
+//   1. every skills/<dir>/SKILL.md has frontmatter with name == dir, a description and at most 500 lines
 //   2. every skill dir is listed in AGENTS.md, and the README skill count matches skills/
 //   3. relative links in README.md, AGENTS.md, ROADMAP.md, docs/*.md resolve
 //   4. no tracked file mentions a term from the private deny-list (see below)
@@ -48,6 +48,8 @@ for (const dir of skills) {
   if (name !== dir) fail(`skills/${dir}/SKILL.md: frontmatter name "${name}" != directory`);
   if (!desc) fail(`skills/${dir}/SKILL.md: description missing`);
   else if (desc.length > 1024) fail(`skills/${dir}/SKILL.md: description is ${desc.length} chars (max 1024)`);
+  const lines = text.trimEnd().split('\n').length;
+  if (lines > 500) fail(`skills/${dir}/SKILL.md: ${lines} lines (max 500, move detail to references/)`);
   if (!agents.includes(dir)) fail(`skills/${dir}: not listed in AGENTS.md`);
 }
 

@@ -2,11 +2,13 @@
 
 The value of this repository is not in what it holds today — it is in the process that decides what gets in. ECC reached 260+ skills because it covers 12 languages and hundreds of contributors. Oficina covers **one stack and one way of working**, and has two distinct, legitimate paths for a skill to enter — never a third ("found it while browsing, seemed useful").
 
+There is no freeze and no cap: improvements arrive as the work shows where they are needed. [NORTE.md](NORTE.md) (in Portuguese) says which direction counts as better, how a piece moves from experimental to in use to removed, and how an app version feeds back into the pack.
+
 ## Two paths in, one repository
 
-**Path 1 — House patterns, by repetition.** The original path, and still the default for anything specific to *how the house stack is built* (a CRUD shape, a schema convention, an RBAC process). Goal: stay between 5 and 15 of these, always. See "The cycle" below.
+**Path 1 — House patterns, by repetition.** The original path, and still the default for anything specific to *how the house stack is built* (a CRUD shape, a schema convention, an RBAC process). See "The cycle" below.
 
-**Path 2 — Curated adoption, by audited fit.** For general engineering-practice content (testing discipline, debugging, CI/CD, secret scanning, architecture review) that didn't originate inside a house project but closes a **confirmed, current** gap in one. Sourced from `skills-radar.md` (the standing research log of external skills, refreshed periodically). See "The curated-adoption bar" below. No count ceiling here — the bar is fit, not scarcity — but every entry is dated and re-justified at the next skill-radar pass, not installed once and forgotten.
+**Path 2 — Curated adoption, by audited fit.** For general engineering-practice content (testing discipline, debugging, CI/CD, secret scanning, architecture review) that didn't originate inside a house project but closes a **confirmed, current** gap in one. Sourced from `skills-radar.md` (the standing research log of external skills, refreshed periodically; private, not in this repo). See "The curated-adoption bar" below. No count ceiling here — the bar is fit, not scarcity — but every entry is dated and re-justified at the next skill-radar pass, not installed once and forgotten.
 
 Both paths produce the same shape (`skills/<name>/SKILL.md`, same naming rules) and are indistinguishable to whoever consumes Oficina. The difference is only in *how a candidate earns its place* — keep the provenance note (source repo, date, one-line why) inside each curated skill's `SKILL.md` so a future audit can tell which path it came from without asking.
 
