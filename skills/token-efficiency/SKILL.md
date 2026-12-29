@@ -32,6 +32,16 @@ Restart the agent afterwards. The hook rewrites Bash calls transparently (`git s
 - **Verify it's working**: `rtk gain` shows accumulated savings; `rtk discover` finds commands you ran that could have been compressed.
 - **Failure safety**: when a command fails, RTK saves the full unfiltered output to disk so nothing important is lost.
 
+## Delegate bulk reading to a cheap model
+
+RTK does not see the native Read tool, so a large file still lands whole in the main context. Copy `examples/agents/Explore.md` from the Oficina repo to `~/.claude/agents/Explore.md` (every project on that machine) or to a project's `.claude/agents/` (also reaches cloud sessions). A user or project agent named `Explore` replaces the built-in one, which otherwise follows the conversation's model, and runs on Haiku.
+
+- **Good for**: files over 350 lines, a question across three or more files, finding where something lives.
+- **Keep on the main model**: debugging, architecture, security, and any text about to be edited. In the source of this idea, the cheap reader missed a thread-safety bug and gave unreliable line numbers.
+- **Measure**: compare the subagent share in `/usage` for a week without it and a week with it. No drop, delete the file.
+
+<sub>Idea from Spotify's `shunt` plugin (Apache 2.0), read 2026-12-29. The plugin itself needs a Spotify Portal instance. **Experimental**: not measured in the house yet.</sub>
+
 ## Habits that save more than any tool
 
 - **Ask for scoped output**: `git log -n 5` beats `git log`; run the failing test file, not the whole suite.
@@ -52,3 +62,4 @@ Restart the agent afterwards. The hook rewrites Bash calls transparently (`git s
 
 - **Strong model plans, mid-tier model executes.** Spend the highest-capability model on exploring the codebase and producing the plan; a faster/cheaper model carries out an already-approved, well-specified plan just as well, for a fraction of the tokens.
 - **Never the inverse.** A weak model producing the plan compounds mistakes silently through every step that follows; a weak model executing a plan a strong model already approved just executes — review the diff either way.
+- **Effort is a dial too: medium is the default.** Raise it with `/effort high` for work that needs close attention (a bug in code you didn't write, a tricky migration). Lower it with `/effort low` for quick brainstorming. Avoid max: in a public benchmark it produced about 5× the output tokens of the default for a marginal score gain, tends to overthink, and only lasts for the current session. *(Source: Lydia Hallie, AI Engineer 2026-11-12, via the RoboNuggets guide; read 2026-11-29.)*

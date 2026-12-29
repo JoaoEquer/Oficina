@@ -1,0 +1,5 @@
+# Shell files must keep LF, or Git Bash breaks on Windows clones with autocrlf.
+*.sh text eol=lf
+# Two languages in one file: CRLF header for cmd.exe, LF body for bash. Never convert.
+scripts/atualizar-maquina.cmd -text
+scripts/git-hooks/* text eol=lf

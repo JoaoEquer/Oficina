@@ -1,6 +1,6 @@
 ---
 name: ai-news
-description: Daily AI news briefing in PT-BR from AlphaSignal and Hermes AI (new items only, deduplicated), with optional 30-60s Shorts/Reels scripts built from the strongest stories. Use for "notícias de IA", "o que saiu de novo em IA", "news de hoje", "resumo de IA", "ideias de shorts/roteiros a partir das notícias", "pauta para o canal".
+description: Daily AI news briefing in PT-BR from AlphaSignal and Hermes AI (new items only, deduplicated), with optional 30-60s Shorts/Reels scripts built from the strongest stories. Use for "notícias de IA", "o que saiu de novo em IA", "news de hoje", "resumo de IA", "ideias de shorts/roteiros a partir das notícias", "pauta para o canal", "guia do vídeo", "material de apoio do vídeo".
 ---
 
 # AI news
@@ -70,6 +70,43 @@ Pick the 3 stories with the clearest "so what" for a general tech audience. If t
 ```
 
 Rules: 110-150 words of narration per short (≈45-55s), one idea per short, no "neste vídeo", no invented quotes, say "segundo <fonte>" for claims. Do not reuse the source's wording or images: write original narration and credit the link in the description.
+
+## Step 5: companion guide (only when asked)
+
+A "guia grátis do vídeo": the page linked in the description that turns a video about tools/features into something the viewer can apply. Write it for a video already scripted (Step 4 or a long video), same order as the video. File: `YYYY-MM-DD-guia.md` beside the briefing.
+
+````markdown
+# <Título do vídeo, sem clickbait>
+<1 frase: o que o guia entrega — o que é cada item, onde funciona, como usar, prompts prontos.>
+
+1. <Item 1> · 2. <Item 2> · ... (índice na ordem do vídeo)
+
+> **Antes de tudo:** <1 dica de uso do guia — ex.: não tente usar todos; escolha os que mudam o seu trabalho.>
+
+## 01 · <Item>
+**Substitui / concorre com:** <ferramenta que a pessoa já conhece>
+**Plano / onde funciona:** <plano, app, plataforma — só o que a fonte confirma>
+
+<2-3 frases: o que faz, em linguagem de gente.>
+
+**Como usar**
+1. <passo com o nome exato do botão/menu>
+2. ...
+
+**Prompt pronto**
+```text
+<o prompt do vídeo, completo, pronto para colar>
+```
+
+**Limites:** <o que ainda não faz, números se houver.> (omitir se não houver)
+
+## ...
+
+---
+<CTA curto: próximo passo para quem quer ir além — canal, link, consultoria.>
+````
+
+Rules: every item has at least one copy-ready prompt (the one shown in the video) and the plan/availability line; limits and plan restrictions are stated, not hidden ("no Pro usa créditos extras"); availability and prices are "segundo <fonte>" with the date, since they change fast; no screenshots or wording copied from the source, same as Step 4. After writing, reply with the path only.
 
 ## Adding a source
 

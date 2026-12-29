@@ -10,7 +10,7 @@ Configure the current project with the **Oficina** harness (https://github.com/J
 Investigate the current repository:
 
 - Read `package.json`, `README.md` and the folder structure
-- Identify: project name, real stack (NestJS? Prisma? which database?), whether a CRUD module already exists to serve as the mold, and where the data model document lives (look in `docs/`)
+- Identify: project name, real stack (Express? Prisma? which database?), whether a CRUD module already exists to serve as the mold, and where the data model document lives (look in `docs/`)
 - If the user passed a description in `$ARGUMENTS`, use it as primary context
 
 If you cannot identify the essentials (name, purpose, whether it is multi-tenant), **ask the user** — at most 3 objective questions. Do not invent context.
