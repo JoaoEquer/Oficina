@@ -22,7 +22,7 @@ When working on any project that references this harness:
    - `frontend-design` — pick a deliberate visual direction (plan, review against brief, build) before writing UI; pair with `design-audit` to check the result
    - `break-ui` — feeds a component worst-case data (long names, empty states, huge counts, non-Latin text) behind a demo toggle and reports what breaks, with a fix for each
    - `security-audit` — read-only code security audit, source-to-sink tracing, HIGH-confidence findings only (Express/Prisma, web, Electron, Expo, LLM)
-   - `ai-news` — daily AI news briefing in PT-BR (AlphaSignal + Hermes AI, new items only) and Shorts scripts from the best stories; output in `~/.oficina/news/`, never in a repo
+   - `ai-news` — daily AI news briefing in PT-BR (AlphaSignal + Hermes AI, new items only), Shorts scripts from the best stories and a companion "guia do vídeo" (prompts prontos, plano, limites); output in `~/.oficina/news/`, never in a repo
 
    Curated skills (audited external adoption closing a confirmed gap — Path 2 in `docs/HOW-TO-GROW.md`):
    - `domain-modeling` — building/sharpening CONTEXT.md glossary and ADRs
@@ -34,6 +34,7 @@ When working on any project that references this harness:
    - `secrets-gitleaks` — secret scanning, pre-commit and CI (operationalizes `security-baseline.md`)
    - `ci-cd-and-automation` — standing up CI/CD quality gates from scratch
    - `redesign-existing-projects` — auditing and upgrading the UI of an existing project without changing its stack
+   - `pick-ui-library` — one curated library per UI task (toasts, drawers, ⌘K, animated numbers, primitives); in no-build apps, the pattern to copy instead; showcase galleries as inspiration only
    - `screenshot-to-code` — rebuilding a UI from a screenshot, then comparing the render against it
    - `web-design-guidelines` — reviewing front-end code against Vercel Web Interface Guidelines (rules vendored, no network call)
    - `emil-design-eng` — UI polish and interaction details (press states, popover origin, easing, durations, transitions vs keyframes)
