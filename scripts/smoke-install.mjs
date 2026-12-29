@@ -40,6 +40,22 @@ for (const c of readdirSync(join(root, 'commands')).filter((f) => f.endsWith('.m
 if (!existsSync(join(home, '.gemini', 'OFICINA.md'))) errors.push('missing ~/.gemini/OFICINA.md');
 if (!existsSync(join(home, '.gemini', 'commands'))) errors.push('missing ~/.gemini/commands');
 
+// Sync: a skill removed from the repo leaves the machine; one the user added stays.
+const sync = () => win
+  ? run('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(repoCopy, 'scripts', 'sync.ps1')])
+  : run('bash', [join(repoCopy, 'scripts', 'sync.sh')]);
+const installed = (n) => existsSync(join(home, '.claude', 'skills', n, 'SKILL.md'));
+const addSkill = (base, n) => { mkdirSync(join(base, n), { recursive: true }); writeFileSync(join(base, n, 'SKILL.md'), `---\nname: ${n}\ndescription: smoke\n---\n`); };
+addSkill(join(repoCopy, 'skills'), 'smoke-temp');
+addSkill(join(home, '.claude', 'skills'), 'mine');
+const s1 = sync();
+if (s1.status !== 0 || !installed('smoke-temp')) errors.push(`sync did not install a new skill\n${s1.stdout}\n${s1.stderr}`);
+rmSync(join(repoCopy, 'skills', 'smoke-temp'), { recursive: true, force: true });
+const s2 = sync();
+if (s2.status !== 0 || installed('smoke-temp')) errors.push(`sync kept a skill removed from the repo\n${s2.stdout}\n${s2.stderr}`);
+if (!installed('mine')) errors.push('sync deleted a skill it did not install');
+if (!installed(skillDirs[0].name)) errors.push('sync deleted a skill that is still in the repo');
+
 rmSync(tmp, { recursive: true, force: true });
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`[ok] installer (${win ? 'install.ps1' : 'install.sh'}): ${skillDirs.length} skills, commands and gemini files installed`);
