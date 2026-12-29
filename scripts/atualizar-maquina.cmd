@@ -19,6 +19,7 @@ CMD
 #   2. avança as branches que só estão atrás (fast-forward);
 #   3. num vault do Obsidian, também faz o commit das notas e junta os dois lados;
 #   4. se a branch aberta já foi enviada e já entrou na principal, volta para a principal.
+# Se o histórico foi refeito no GitHub (para tirar uma senha, por exemplo), o antigo daqui não sobe de novo: só avisa.
 # O que nunca faz: apagar, forçar envio, fazer commit de código ou mexer em repositório de
 # outro dono (OFICINA_DONO, por padrão JoaoEquer). Arquivo de código sem commit só aparece no aviso.
 set -u
@@ -39,6 +40,7 @@ feito=0; pendente=0
 diz() { printf '  %s\n' "$1"; }
 fez() { diz "$1"; feito=$((feito + 1)); }
 falta() { diz "ATENÇÃO: $1"; pendente=$((pendente + 1)); }
+antigo="tem o histórico antigo de algo que foi refeito no GitHub; não enviei. Clone de novo em outra pasta e confira"
 conta() { git rev-list --count "$1" 2>/dev/null || echo 0; }
 
 junta_notas() { # junta_notas <ref>: traz o outro lado; em log.md e index.md ficam as linhas dos dois
@@ -53,6 +55,14 @@ junta_notas() { # junta_notas <ref>: traz o outro lado; em log.md e index.md fic
     [ "$juntas" -le "$((nossas + ${novas:-0} + 1))" ] || return 1
   done
   git commit -q --no-edit
+}
+
+refeito() { # refeito <branch> <commits do outro lado...>: o histórico daqui é uma versão antiga do que está no GitHub?
+  local aqui="$1"; shift
+  git merge-base "$aqui" "origin/$principal" >/dev/null 2>&1 || return 0
+  # reescrever o histórico troca o código dos commits, mas mantém a data do autor e o título
+  [ -n "$(LC_ALL=C comm -12 <(git log --format='%at %s' "$aqui" --not "$@" | LC_ALL=C sort -u) \
+                            <(git log --format='%at %s' "$@" --not "$aqui" | LC_ALL=C sort -u))" ]
 }
 
 guarda() { # guarda <branch>: envia para uma branch própria desta máquina
@@ -87,13 +97,15 @@ repo() {
     if ! git show-ref -q --verify "refs/remotes/origin/$b"; then
       frente="$(git rev-list --count "$b" --not --remotes=origin 2>/dev/null || echo 0)"
       [ "$frente" -gt 0 ] || continue
-      if [ "$conferir" = 1 ]; then falta "$b: $frente commits só aqui"
+      if refeito "$b" --remotes=origin; then falta "$b $antigo"
+      elif [ "$conferir" = 1 ]; then falta "$b: $frente commits só aqui"
       elif git push -q -u origin "$b" 2>/dev/null; then fez "$b enviada ($frente commits)"
       else falta "não consegui enviar $b ($frente commits)"; fi
       continue
     fi
     frente="$(conta "origin/$b..$b")"; atras="$(conta "$b..origin/$b")"
     [ "$frente$atras" = "00" ] && continue
+    if [ "$frente" -gt 0 ] && [ "$atras" -gt 0 ] && refeito "$b" "origin/$b"; then falta "$b $antigo"; continue; fi
     if [ "$conferir" = 1 ]; then falta "$b: $frente commits só aqui, $atras atrás"; continue; fi
     if [ "$frente" -eq 0 ]; then
       if [ "$b" != "$atual" ]; then git fetch -q . "refs/remotes/origin/$b:refs/heads/$b" 2>/dev/null && fez "$b avançou $atras commits" || falta "$b não avançou"
