@@ -32,6 +32,16 @@ Restart the agent afterwards. The hook rewrites Bash calls transparently (`git s
 - **Verify it's working**: `rtk gain` shows accumulated savings; `rtk discover` finds commands you ran that could have been compressed.
 - **Failure safety**: when a command fails, RTK saves the full unfiltered output to disk so nothing important is lost.
 
+## Delegate bulk reading to a cheap model
+
+RTK does not see the native Read tool, so a large file still lands whole in the main context. Copy `examples/agents/Explore.md` from the Oficina repo to `~/.claude/agents/Explore.md` (every project on that machine) or to a project's `.claude/agents/` (also reaches cloud sessions). A user or project agent named `Explore` replaces the built-in one, which otherwise follows the conversation's model, and runs on Haiku.
+
+- **Good for**: files over 350 lines, a question across three or more files, finding where something lives.
+- **Keep on the main model**: debugging, architecture, security, and any text about to be edited. In the source of this idea, the cheap reader missed a thread-safety bug and gave unreliable line numbers.
+- **Measure**: compare the subagent share in `/usage` for a week without it and a week with it. No drop, delete the file.
+
+<sub>Idea from Spotify's `shunt` plugin (Apache 2.0), read 2026-12-29. The plugin itself needs a Spotify Portal instance. **Experimental**: not measured in the house yet.</sub>
+
 ## Habits that save more than any tool
 
 - **Ask for scoped output**: `git log -n 5` beats `git log`; run the failing test file, not the whole suite.
