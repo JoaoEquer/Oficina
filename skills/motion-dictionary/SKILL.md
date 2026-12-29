@@ -2,20 +2,13 @@
 name: motion-dictionary
 description: >-
   Named vocabulary for motion - 25 effects (entrances, impact, easing curves,
-  text, shapes, scene transitions, and the animation principles: anticipation,
-  squash & stretch, follow-through, echo trail, count-up, iris) with default
-  duration, easing and parameters; fx.js, a dependency-free deterministic
-  implementation; and 5 fill-in prompt templates (app launch, showreel,
-  product spot, personal intro, App Store style promo); plus web.md, scroll
-  choreography for landing pages (line mask reveals, picture unveils, one
-  pinned scrub section, smooth scroll, reduced-motion levels) with the
-  patterns owners rejected as amateur; timing.md (duration by element,
-  distance scaling, easing direction, emotion-to-motion, choreography and
-  stagger budgets); styles.md (15 named styles with checkable signatures,
-  from flat vector to HUD and pixel art, plus a juror review loop); and
-  review.md (what reads as AI slop in a promo film, craft laws, render
-  gates). Use whenever writing or reviewing a
-  motion spec, a beat table, a prompt asking an AI for an animated video,
+  text, shapes, scene transitions, animation principles) with default duration,
+  easing and parameters, plus fx.js, a dependency-free deterministic
+  implementation, 5 fill-in prompt templates (app launch, showreel, product
+  spot, personal intro, App Store style promo), scroll choreography for landing
+  pages, timing and stagger tables, 15 named styles with checkable signatures,
+  and a review list of what reads as AI slop. Use whenever writing or reviewing
+  a motion spec, a beat table, a prompt asking an AI for an animated video,
   animation code (HTML-to-video, GSAP, Remotion, CSS, Framer Motion), or the
   motion of a web page, and when the user says an animation looks generic,
   "AI-made", "junior", or asks "how do I ask for this motion".

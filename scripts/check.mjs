@@ -20,6 +20,18 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
 const fail = (m) => errors.push(m);
 
+// Reads one frontmatter field, including text that continues on the indented lines below the key
+// (YAML ">-" / "|" blocks). Reading only the first line saw ">-" and let a 1,261-char description pass.
+const field = (fm, key) => {
+  const m = fm.match(new RegExp(`^${key}:[ \\t]*(.*)$`, 'm'));
+  if (!m) return undefined;
+  const rest = fm.slice(m.index + m[0].length + 1).split('\n');
+  const end = rest.findIndex((l) => l.trim() && !/^\s/.test(l));
+  const more = (end < 0 ? rest : rest.slice(0, end)).map((l) => l.trim());
+  const first = /^[>|][+-]?\d*$/.test(m[1].trim()) ? '' : m[1].trim();
+  return [first, ...more].filter(Boolean).join(' ').replace(/^["']|["']$/g, '');
+};
+
 // 1 + 2 — skills
 const readme = readFileSync(join(root, 'README.md'), 'utf8');
 const agents = readFileSync(join(root, 'AGENTS.md'), 'utf8');
@@ -31,8 +43,8 @@ for (const dir of skills) {
   const text = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   const fm = text.match(/^---\n([\s\S]*?)\n---/);
   if (!fm) { fail(`skills/${dir}/SKILL.md: no frontmatter`); continue; }
-  const name = fm[1].match(/^name:\s*(.+)$/m)?.[1].trim().replace(/^["']|["']$/g, '');
-  const desc = fm[1].match(/^description:\s*(.+)$/m)?.[1].trim().replace(/^["']|["']$/g, '');
+  const name = field(fm[1], 'name');
+  const desc = field(fm[1], 'description');
   if (name !== dir) fail(`skills/${dir}/SKILL.md: frontmatter name "${name}" != directory`);
   if (!desc) fail(`skills/${dir}/SKILL.md: description missing`);
   else if (desc.length > 1024) fail(`skills/${dir}/SKILL.md: description is ${desc.length} chars (max 1024)`);
