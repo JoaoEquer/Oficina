@@ -3,7 +3,7 @@
 chcp 65001 >nul
 set "BASH_EXE=%ProgramFiles%\Git\bin\bash.exe"
 if not exist "%BASH_EXE%" set "BASH_EXE=%LocalAppData%\Programs\Git\bin\bash.exe"
-if not exist "%BASH_EXE%" (echo Git para Windows nao encontrado. & pause & exit /b 1)
+if not exist "%BASH_EXE%" (echo Git para Windows nao encontrado. & if not defined OFICINA_SEM_PAUSA pause & exit /b 1)
 "%BASH_EXE%" "%~f0" %*
 if not defined OFICINA_SEM_PAUSA pause
 exit /b
